@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+# 导出的个人备份，不要提交
+moon-note-backup-*.json
+# 密钥和本机配置，不要提交
+.env
+.env.*
