@@ -1,0 +1,27 @@
+.text {
+  display: grid;
+  color: var(--hero-ink, var(--text));
+}
+
+.small {
+  color: var(--hero-ink, var(--text-muted));
+  font-size: var(--hero-small, 13px);
+  line-height: 1.5;
+}
+
+.number {
+  font-size: var(--hero-number);
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.word {
+  font-size: var(--hero-word);
+  line-height: 1.5;
+}
+
+.unit {
+  margin-left: 4px;
+  font-size: 15px;
+  font-weight: 400;
+}

@@ -1,0 +1,47 @@
+import { lazy } from 'react'
+import { defineTheme } from '../types'
+
+export default defineTheme({
+  id: 'lotus',
+  name: '藕粉',
+  description: '灰粉色，温柔耐看',
+  colors: {
+    light: {
+      background: ['#f8eeec', '#faf5f3', '#f9f6f3'],
+      text: '#5b474a',
+      textMuted: '#7d6668',
+      surface: 'rgba(255,255,255,.78)',
+      popup: '#fffbfa',
+      accent: '#9b5b65',
+      button: ['#e5bbbd', '#d9a9ae'],
+      onButton: '#4d2329',
+      period: '#f0d0d1',
+      onPeriod: '#78383f',
+      fertile: '#ebe6da',
+      onFertile: '#645a3e',
+      ovulation: '#d6cbad',
+      onOvulation: '#40381d',
+      art: ['#eebfc3', '#f3d9d4', '#e8d3c9'],
+      onArt: '#5f484b',
+    },
+    dark: {
+      background: ['#2a2021', '#241d1e', '#201b1b'],
+      text: '#f1e5e5',
+      textMuted: '#b5a1a2',
+      surface: 'rgba(255,255,255,.055)',
+      popup: '#30282a',
+      accent: '#e2aab0',
+      button: ['#c99599', '#b98389'],
+      onButton: '#2c1015',
+      period: '#673f43',
+      onPeriod: '#ffe2e3',
+      fertile: '#443f33',
+      onFertile: '#ebe2c9',
+      ovulation: '#bdb08b',
+      onOvulation: '#28210b',
+      art: ['#8a5359', '#6d484a', '#5a443e'],
+      onArt: '#f6eaea',
+    },
+  },
+  parts: { Hero: lazy(() => import('./Hero')) },
+})

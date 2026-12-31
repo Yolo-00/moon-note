@@ -1,0 +1,110 @@
+.hero {
+  --hero-number: 42px;
+  --hero-word: 28px;
+
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 350 / 232;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.glow {
+  fill: var(--art-1);
+  filter: blur(20px);
+  opacity: 0.35;
+}
+
+.base {
+  fill: var(--background-top);
+}
+
+.shade {
+  fill: color-mix(in srgb, var(--text) 9%, transparent);
+}
+
+.lit {
+  fill: var(--art-1);
+}
+
+.arc {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 9%, transparent);
+  stroke-width: 2;
+}
+
+.plain {
+  fill: var(--text-muted);
+  opacity: 0.4;
+}
+
+.period {
+  fill: var(--period);
+}
+
+.predicted {
+  fill: var(--period);
+  opacity: 0.6;
+}
+
+.fertile {
+  fill: var(--fertile);
+}
+
+.ovulation {
+  fill: var(--ovulation);
+}
+
+.handle {
+  fill: var(--popup);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.pin {
+  fill: var(--accent);
+}
+
+.text {
+  position: absolute;
+  top: 10%;
+  left: 2%;
+  max-width: 54%;
+}
+
+.moon {
+  position: absolute;
+  top: 7%;
+  left: 58%;
+  width: 38%;
+  height: 57%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 横向是拖，竖向仍然滚动页面 */
+.track {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 36%;
+  border-radius: var(--radius-control);
+  touch-action: pan-y;
+}
+
+@media (width >= 768px) {
+  .hero {
+    max-width: 420px;
+  }
+}

@@ -1,0 +1,64 @@
+.hero {
+  --hero-number: 54px;
+  --hero-word: 30px;
+  --hero-ink: var(--on-art);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 208px;
+  height: 208px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font: inherit;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+button.hero {
+  cursor: pointer;
+}
+
+.hero > :not(.orb) {
+  position: relative;
+}
+
+.orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--art-3), var(--art-1) 50%, var(--art-2));
+  box-shadow: 0 9px 32px color-mix(in srgb, var(--art-2) 60%, transparent);
+  filter: blur(5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb {
+    animation: breathe 7s ease-in-out infinite;
+  }
+
+  .fade {
+    animation: fade 0.25s ease-out;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (width >= 768px) {
+  .hero {
+    width: 236px;
+    height: 236px;
+  }
+}

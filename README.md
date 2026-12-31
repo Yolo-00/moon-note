@@ -1,14 +1,86 @@
+<div align="center">
+
+<img src="docs/assets/icon.svg" width="96" height="96" alt="月笺图标：淡紫底上的弯月和白云">
+
 # 月笺 moon-note
 
-记录经期、亲密和身体状况的私密日记。纯前端 PWA，没有后端，数据只存在自己的设备里，用加密备份文件换机。
+记录经期、亲密和身体状况的私密日记
 
-**当前阶段：需求、设计、技术方案已定稿（2026-12-31），功能代码还没开始写。** `src/themes/` 里只有三套主题的颜色配置，项目现在还不能运行。
+没有账号，没有服务器，数据只在自己的设备里
 
-技术：React、TypeScript、Vite，部署在 GitHub Pages（还没上线）。
+</div>
 
-本项目自用，没有许可证，代码仅供查看。
+> [!NOTE]
+> 正在搭架子（0.0），线上只有看主题和首页图形的样例页，**现在还不能记录**。样例页：<https://yolo-00.github.io/moon-note/>。最新情况见 [进度与开发记录](docs/13-progress.md)。
 
-- 文档目录：[docs/README.md](docs/README.md)
-- 进度和开发经过：[docs/13-progress.md](docs/13-progress.md)
-- 更新记录：[CHANGELOG.md](CHANGELOG.md)
-- 开发规范：[docs/14-conventions.md](docs/14-conventions.md)，安全要求：[docs/05-privacy.md](docs/05-privacy.md)
+## 功能
+
+以下是第一版计划做的内容。
+
+- **记录：** 经期、亲密、症状、心情、随手记、体重、体温、试纸，都能补记和修改
+- **日历和预测：** 下次经期、易孕期、排卵日，可以暂停预测、排除异常周期
+- **统计和查询：** 周期长短、体温和体重曲线、常见症状，按关键词、类型、时间查找
+- **备份：** 导出加密文件，换设备时合并，不会重复
+- **医生汇总：** 选好时间和内容，打印或存成 PDF
+- **三套主题：** 晨雾、藕粉、月白，图形和交互各不相同，都有深浅色
+- **各种屏幕：** 手机为主，iPad 和电脑也适配，装到桌面后可以离线使用
+
+> 预测只按历史记录估算，不能用来避孕，也不能代替医生的诊断。
+
+## 隐私
+
+- 记录不会发到任何服务器，没有统计、广告和第三方脚本。
+- 本机数据和备份文件都用密码加密。**忘记密码无法找回。**
+- 数据只在自己的设备里，清除浏览器数据就会丢失，要定期导出备份。
+
+能防什么、防不了什么，见 [隐私与安全](docs/05-privacy.md)。
+
+## 技术
+
+| 用途 | 选择 |
+|---|---|
+| 界面 | React、TypeScript、React Aria Components |
+| 打包和离线 | Vite、vite-plugin-pwa |
+| 存储和加密 | IndexedDB、Web Crypto |
+| 测试 | Vitest、Playwright |
+| 部署 | GitHub Actions、GitHub Pages |
+
+选型原因和版本限制见 [技术方案](docs/06-tech.md)。
+
+## 开发
+
+需要 Node 26 和 pnpm。
+
+```bash
+pnpm install
+pnpm dev        # 本地开发，打开 http://localhost:5173/moon-note/
+pnpm check      # 格式、代码检查、类型、规则测试
+pnpm e2e        # 打包后做页面测试，第一次先运行 pnpm exec playwright install chromium webkit
+```
+
+动手前先看 [开发规范](docs/14-conventions.md)。
+
+## 版本计划
+
+| 版本 | 内容 | 状态 |
+|---|---|---|
+| 0.0 | 工程、主题切换、自动部署 | 待验收 |
+| 0.1 | 密码、记录、日历和预测 | 未开始 |
+| 0.2 | 备份、导入合并、离线 | 未开始 |
+| 1.0 | 统计、查询、医生汇总、完整主题 | 未开始 |
+
+详细内容见 [版本计划](docs/08-roadmap.md)，每个版本改了什么见 [更新记录](CHANGELOG.md)。
+
+## 文档
+
+| 想了解 | 看这里 |
+|---|---|
+| 做什么、规则是什么 | [产品需求](docs/01-prd.md) |
+| 每一页长什么样 | [页面与交互](docs/02-pages.md)、[三套风格详解](docs/12-styles.md) |
+| 数据和备份格式 | [数据与备份格式](docs/04-data.md) |
+| 为什么这样定 | [决策记录](docs/09-decisions.md) |
+| 全部文档 | [文档目录](docs/README.md) |
+
+## 许可
+
+个人自用项目，没有添加许可证。代码和文档仅供查看，未授权使用、修改或分发。

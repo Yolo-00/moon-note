@@ -53,14 +53,13 @@ export default defineTheme({
   id: 'moon-white',
   name: '月白',
   colors: { light: {…}, dark: {…} },     // 必填，漏一个就报错
-  shape: { card: 26, button: 18 },        // 不写就用默认
-  motion: { sheet: 'fade', saved: 'star' },
-  parts: { Hero: MoonHero, DayMark: Dot, MoodPicker: MoodSlider },
+  shape: { card: 26, control: 18 },       // 不写就用默认
+  parts: { Hero: lazy(() => import('./Hero')) },  // 不写就用默认部件
 })
 ```
 
 - **颜色必填，其他都有默认值。** 只想加一套新配色，写颜色就够；想要新交互，再换对应的部件。
-- **能换的部件：** `Hero` 顶部图形、`Calendar` 月历、`DayMark` 日期标记、`MoodPicker` 心情、`AddMenu` 添加记录的入口、`LevelPicker` 经量和痛经、`Bars` 周期长短图、`SavedEffect` 保存反馈。
+- **能换的部件**（现在做好的是 `Hero`，其余随对应功能加）**：** `Hero` 顶部图形、`Calendar` 月历、`DayMark` 日期标记、`MoodPicker` 心情、`AddMenu` 添加记录的入口、`LevelPicker` 经量和痛经、`Bars` 周期长短图、`SavedEffect` 保存反馈。
 - 每种部件收到的数据和回调固定。部件只管显示和操作，不碰数据库，也不自己算周期。
 - 页面写 `<Hero />`，由当前主题决定用哪个。**页面里不允许判断“如果是月白就……”。**
 - 主题的部件用到时才加载，加很多套也不会拖慢打开；离线包里包含全部主题。

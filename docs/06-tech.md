@@ -1,6 +1,6 @@
 # 06 技术方案
 
-更新：2026-12-31　状态：已定，用到的库在临时目录试装和打包过，还没装进项目
+更新：2026-12-31　状态：已定。`idb` 和 `fake-indexeddb` 等 0.1 用到时再装
 
 ## 选型
 
@@ -23,7 +23,7 @@
 | 用途 | 选择 |
 |---|---|
 | 语言 | TypeScript 6.0，严格模式 |
-| 开发和打包 | Vite 8、vite-plugin-pwa（离线和安装） |
+| 开发和打包 | Vite 8、vite-plugin-pwa（离线和安装；更新提示用到的 workbox-window 会进成品） |
 | 代码检查 | ESLint 10、typescript-eslint、react-hooks、react-refresh |
 | 样式检查 | Stylelint、stylelint-config-standard |
 | 格式 | Prettier |
@@ -40,6 +40,7 @@
 - 页面只用 `src/components/` 里的组件，**不直接引用组件库**。以后换库只改这一层，主题也在这里统一处理。
 - 组件库有的就包一层，不重复造：按钮、弹窗、底部弹出、日历、日期时间选择、开关、单选、多选标签、输入框、提示。
 - 自己写：图表、首页顶部图形、日期标记、藕粉的扇形入口。
+- 组件库的 `Radio`、`Switch` 已弃用，用 `RadioField` + `RadioButton`、`SwitchField` + `SwitchButton`。
 - 组件里不写颜色值，只用主题变量；也不判断当前是哪套主题，差别都写在主题里，见 [10 主题与扩展](10-themes.md)。
 
 新增依赖前先想三件事：能不能用现有的做到，会不会联网，许可证能不能用。
@@ -54,7 +55,7 @@ iPhone 和 iPad 的 Safari 16.4 以上，Chrome 和 Edge 111 以上，Firefox 11
 
 ```
 docs/            文档
-src/themes/      每套主题一个文件夹，config.ts 登记（现有的颜色配置要改成这个结构）
+src/themes/      每套主题一个文件夹，config.ts 登记
 src/records/     每种记录类型一个文件夹，登记后各页面自动支持
 src/settings/    设置项登记：默认值、校验、是否导出
 src/lib/         周期计算、加密、存储、合并（不依赖界面）
@@ -83,6 +84,7 @@ e2e/             页面测试
 
 - 版本固定在 `package.json` 的 `packageManager`（现在是 12.18.0），本机和 GitHub Actions 用同一个。
 - 依赖自带的安装脚本默认不运行。确实需要的，查清楚用途后逐个允许，并在这里写明原因。现在没有允许任何一个。
+- 刚发布不到一天的包不装，也不自动开例外，设置在 `pnpm-workspace.yaml`，用来避开刚被投毒的版本。
 - 用到的包都要写进 `package.json`，不借用别的包带进来的。
 
 ## 命令
@@ -105,7 +107,7 @@ e2e/             页面测试
 | `pnpm run build` | 打包 |
 | `pnpm audit --prod` | 检查成品依赖的安全问题 |
 
-提交时自动检查改动的文件；推送后 GitHub Actions 自动检查，`main` 通过后自动部署，见 [11 自动检查与部署](11-deploy.md)。以上命令在开始写代码时配置。Node 统一用 26，写在 `.nvmrc`，本机和 GitHub Actions 用同一个。
+提交时自动检查改动的文件；推送后 GitHub Actions 自动检查，`main` 通过后自动部署，见 [11 自动检查与部署](11-deploy.md)。Node 统一用 26，写在 `.nvmrc`，本机和 GitHub Actions 用同一个。
 
 ## 约定
 

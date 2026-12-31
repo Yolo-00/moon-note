@@ -1,0 +1,76 @@
+.page {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right))
+    calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.note {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.columns {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  .page {
+    padding: 32px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .stack {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+@media (width >= 1000px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    margin-top: 48px;
+  }
+}
+
+@media (width >= 1200px) {
+  .page {
+    padding: 40px;
+  }
+}

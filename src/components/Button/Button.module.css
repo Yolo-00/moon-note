@@ -1,0 +1,25 @@
+.button {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.primary {
+  color: var(--on-button);
+  background: var(--button);
+}
+
+.quiet {
+  color: var(--accent);
+  background: transparent;
+}
+
+.button[data-pressed] {
+  opacity: 0.75;
+}

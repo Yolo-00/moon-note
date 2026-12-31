@@ -1,0 +1,47 @@
+import { lazy } from 'react'
+import { defineTheme } from '../types'
+
+export default defineTheme({
+  id: 'moon-white',
+  name: '月白',
+  description: '淡蓝紫，安静',
+  colors: {
+    light: {
+      background: ['#e9eef9', '#f4f4fc', '#fbf7fa'],
+      text: '#454d68',
+      textMuted: '#626b8a',
+      surface: 'rgba(255,255,255,.75)',
+      popup: '#fbfcff',
+      accent: '#5a69a3',
+      button: ['#bccaf0', '#d3c3ea'],
+      onButton: '#2c3560',
+      period: '#f6d5e0',
+      onPeriod: '#79405a',
+      fertile: '#dfe7f9',
+      onFertile: '#42558a',
+      ovulation: '#b4c4ee',
+      onOvulation: '#26376b',
+      art: ['#fff6e2', '#f6dfd0', '#ffffff'],
+      onArt: '#4f5875',
+    },
+    dark: {
+      background: ['#1c2136', '#1b1d2c', '#201d29'],
+      text: '#e6e9f6',
+      textMuted: '#a1a8c3',
+      surface: 'rgba(255,255,255,.055)',
+      popup: '#272b3d',
+      accent: '#b6c3f2',
+      button: ['#93a4d8', '#a998cb'],
+      onButton: '#141b38',
+      period: '#653f53',
+      onPeriod: '#ffdfeb',
+      fertile: '#303c5e',
+      onFertile: '#d3defa',
+      ovulation: '#8fa3da',
+      onOvulation: '#101a3a',
+      art: ['#f4ead6', '#d8c9b4', '#8f9ac0'],
+      onArt: '#1d2340',
+    },
+  },
+  parts: { Hero: lazy(() => import('./Hero')) },
+})

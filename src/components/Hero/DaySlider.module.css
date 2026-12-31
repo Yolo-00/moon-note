@@ -1,0 +1,9 @@
+.area {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+}
+
+.area:active {
+  cursor: grabbing;
+}
