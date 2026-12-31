@@ -20,7 +20,7 @@ export function ThemePart<P extends object>({
   const Part = part ?? Standard
   return (
     <ErrorBoundary key={theme.id} fallback={<Standard {...props} />}>
-      <Suspense fallback={null}>
+      <Suspense fallback={<span hidden data-loading />}>
         <Part {...props} />
       </Suspense>
     </ErrorBoundary>

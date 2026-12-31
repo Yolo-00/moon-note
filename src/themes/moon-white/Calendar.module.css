@@ -29,8 +29,11 @@
   line-height: 21px;
 }
 
+/* 只淡底色，数字换成次要文字的颜色，保证看得清 */
 .month[data-other] {
-  opacity: 0.6;
+  --faded: 0.6;
+
+  color: var(--text-muted);
 }
 
 @media (width >= 768px) {

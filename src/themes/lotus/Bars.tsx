@@ -23,7 +23,6 @@ export default function FlowerBars({ items, onPick }: BarsProps) {
                 type="button"
                 className={css.flower}
                 data-skip={!item.counted || undefined}
-                aria-label={`${item.label}开始，${item.days} 天${item.counted ? '' : '，不计入平均'}`}
                 onClick={() => {
                   onPick(item.id)
                 }}
@@ -43,7 +42,10 @@ export default function FlowerBars({ items, onPick }: BarsProps) {
                     {item.days}
                   </text>
                 </svg>
-                <span>{item.short}</span>
+                <span className="hidden">
+                  {item.label}开始，{item.days} 天
+                </span>
+                <span aria-hidden="true">{item.short}</span>
                 {!item.counted && <small>不计入</small>}
               </button>
             </li>

@@ -3,6 +3,7 @@
   width: var(--mark);
   height: var(--mark);
   border-radius: 50%;
+  opacity: var(--faded, 1);
 }
 
 .period {
@@ -18,6 +19,7 @@
 }
 
 .ovulation {
+  opacity: 1;
   background: var(--ovulation);
 }
 

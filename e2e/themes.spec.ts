@@ -71,6 +71,8 @@ for (const { id, name } of THEMES) {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await openWith(page, withTheme(id, mode))
       await walk(page, async (where) => {
+        // 主题的部件是用到才加载的，等换上来再查，否则查的是空白
+        await expect(page.locator('[data-loading]')).toHaveCount(0)
         await page.waitForTimeout(200)
         const { violations } = await (await dialogOrPage(page)).analyze()
         for (const v of violations) problems.push(`${where} ${v.id}: ${v.nodes[0]?.html ?? ''}`)
