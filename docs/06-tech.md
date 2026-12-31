@@ -107,7 +107,7 @@ e2e/             页面测试
 | `pnpm run build` | 打包 |
 | `pnpm audit --prod` | 检查成品依赖的安全问题 |
 
-提交时自动检查改动的文件；推送后 GitHub Actions 自动检查，`main` 通过后自动部署，见 [11 自动检查与部署](11-deploy.md)。Node 统一用 26，写在 `.nvmrc`，本机和 GitHub Actions 用同一个。
+提交时自动检查改动的文件；合进 `main` 后 GitHub Actions 再检查一遍，通过后自动部署，见 [11 自动检查与部署](11-deploy.md)。Node 统一用 26，写在 `.nvmrc`，本机和 GitHub Actions 用同一个。
 
 ## 约定
 
