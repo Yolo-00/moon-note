@@ -22,7 +22,7 @@
 .hint {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .row {
@@ -56,11 +56,11 @@ button.row {
 
 .value {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .small {
   display: block;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }

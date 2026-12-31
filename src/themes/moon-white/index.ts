@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { part } from '../part'
 import { defineTheme } from '../types'
 
 export default defineTheme({
@@ -29,7 +29,7 @@ export default defineTheme({
       text: '#e6e9f6',
       textMuted: '#a1a8c3',
       surface: 'rgba(255,255,255,.055)',
-      popup: '#272b3d',
+      popup: '#2c3044',
       accent: '#b6c3f2',
       button: ['#93a4d8', '#a998cb'],
       onButton: '#141b38',
@@ -44,13 +44,13 @@ export default defineTheme({
     },
   },
   parts: {
-    Hero: lazy(() => import('./Hero')),
-    Calendar: lazy(() => import('./Calendar')),
-    DayMark: lazy(() => import('./DayMark')),
-    MoodPicker: lazy(async () => ({ default: (await import('./Pickers')).SliderPicker })),
-    LevelPicker: lazy(async () => ({ default: (await import('./Pickers')).DotPicker })),
-    AddMenu: lazy(() => import('./AddMenu')),
-    Bars: lazy(() => import('./Bars')),
-    SavedEffect: lazy(() => import('./SavedEffect')),
+    Hero: part(async () => (await import('./Hero')).default),
+    Calendar: part(async () => (await import('./Calendar')).default),
+    DayMark: part(async () => (await import('./DayMark')).default),
+    MoodPicker: part(async () => (await import('./Pickers')).SliderPicker),
+    LevelPicker: part(async () => (await import('./Pickers')).DotPicker),
+    AddMenu: part(async () => (await import('./AddMenu')).default),
+    Bars: part(async () => (await import('./Bars')).default),
+    SavedEffect: part(async () => (await import('./SavedEffect')).default),
   },
 })

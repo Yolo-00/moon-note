@@ -23,10 +23,8 @@ export function SliderPicker({ label, names, value, onChange }: LevelPickerProps
         {names.map((name, i) => (
           <span key={name} className={css.stop} style={{ left: at(i) }} />
         ))}
-        <span
-          className={`${css.handle} ${value === null ? css.untouched : ''}`}
-          style={{ left: at(shown) }}
-        />
+        {/* 没选时不画，免得看成已经选了中间那个 */}
+        {value !== null && <span className={css.handle} style={{ left: at(value) }} />}
         <Scrub
           label={label}
           count={names.length}

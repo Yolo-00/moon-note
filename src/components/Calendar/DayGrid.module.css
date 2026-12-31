@@ -16,7 +16,7 @@
 .weekday {
   height: 26px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .cell {
@@ -88,7 +88,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: var(--popup);
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 500;
   line-height: 1;
 }

@@ -17,7 +17,7 @@
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--font-small);
   cursor: pointer;
   touch-action: manipulation;
 }

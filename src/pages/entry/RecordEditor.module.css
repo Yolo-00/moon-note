@@ -5,10 +5,30 @@
   margin: 6px 0 2px;
 }
 
+.change {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.change span:last-child {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: var(--font-note);
+}
+
 .kind small {
   display: block;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .pair {

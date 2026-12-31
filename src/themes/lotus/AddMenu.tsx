@@ -39,7 +39,7 @@ export default function FanMenu({ kinds, onPick, onClose }: AddMenuProps) {
             '--y': `${fan.y}px`,
             '--cx': `${circle.x}px`,
             '--cy': `${circle.y}px`,
-            '--delay': `${order * 20}ms`,
+            '--delay': `${order * 10}ms`,
           } as CSSProperties // React 的类型里没有自定义属性
           return (
             <button

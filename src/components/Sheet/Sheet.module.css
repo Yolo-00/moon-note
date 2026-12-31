@@ -21,6 +21,7 @@
   max-height: calc(var(--visual-viewport-height, 100dvh) - 20px);
   border-radius: var(--radius-popup) var(--radius-popup) 0 0;
   background: var(--popup);
+  box-shadow: var(--popup-line);
   color: var(--text);
 }
 
@@ -102,15 +103,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .overlay[data-entering] {
-    animation: fade 0.25s ease-out;
+    animation: fade 0.16s ease-out;
   }
 
   .overlay[data-entering] .panel {
-    animation: rise 0.25s ease-out;
+    animation: rise 0.2s ease-out;
   }
 
   .center[data-entering] .panel {
-    animation: fade 0.2s ease-out;
+    animation: fade 0.16s ease-out;
   }
 }
 

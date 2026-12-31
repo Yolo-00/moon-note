@@ -12,7 +12,7 @@
 
 .tile span {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .tile strong {
@@ -24,7 +24,7 @@
 
 .tile i {
   margin-left: 3px;
-  font-size: 13px;
+  font-size: var(--font-note);
   font-style: normal;
 }
 
@@ -43,7 +43,7 @@
 .missing {
   margin: 10px 0 4px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .spanNav {
@@ -52,12 +52,12 @@
   justify-content: space-between;
   margin: 0 -10px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .tip {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--font-note);
   line-height: 1.7;
 }
 
@@ -91,7 +91,7 @@
 .dates {
   margin: 0 0 20px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
   text-align: center;
 }
 
@@ -104,7 +104,7 @@
 .exclude small {
   display: block;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 @media (width >= 768px) {
@@ -114,7 +114,6 @@
 
   .charts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
   }
 
   .charts > :last-child:nth-child(odd) {

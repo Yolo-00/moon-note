@@ -8,6 +8,8 @@ import css from './Hero.module.css'
 const MOON = { x: 268, y: 82, r: 66 }
 /** 没有周期信息时画一弯细月 */
 const CRESCENT = 0.22
+/** 周期头尾的月亮最少也留一道细边，全暗时像图片没加载出来 */
+const THIN = 0.07
 
 /** 弧线上的点，t 从 0 到 1 */
 const arcPoint = (t: number) => ({ x: 10 + 330 * t, y: 206 - 184 * t * (1 - t) })
@@ -59,7 +61,7 @@ function MoonAndArc({ view }: HeroProps) {
         {/* 先垫一层背景色，免得后面的光把暗面照灰 */}
         <circle cx={MOON.x} cy={MOON.y} r={MOON.r} className={css.base} />
         <circle cx={MOON.x} cy={MOON.y} r={MOON.r} className={css.shade} />
-        {phase.lit > 0 && <path d={moonPath(phase.lit, phase.waxing)} className={css.lit} />}
+        <path d={moonPath(Math.max(phase.lit, THIN), phase.waxing)} className={css.lit} />
         {nearby.length > 0 && (
           <>
             <path d="M10 206Q175 114 340 206" className={css.arc} />

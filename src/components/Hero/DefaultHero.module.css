@@ -25,10 +25,17 @@ button.hero {
   position: relative;
 }
 
+/* 外层只管缩放，里层的模糊画一次就够；放在同一层会每一帧重算 */
 .orb {
   position: absolute;
   inset: 0;
+}
+
+.orb::before {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
+  content: '';
   background: radial-gradient(circle at 38% 32%, var(--art-3), var(--art-1) 50%, var(--art-2));
   box-shadow: 0 9px 32px color-mix(in srgb, var(--art-2) 60%, transparent);
   filter: blur(5px);
@@ -37,6 +44,7 @@ button.hero {
 @media (prefers-reduced-motion: no-preference) {
   .orb {
     animation: breathe 7s ease-in-out infinite;
+    will-change: transform;
   }
 
   .fade {

@@ -91,7 +91,16 @@ export function Main() {
             }}
           />
         )}
-        {tab === 'find' && <FindPage query={query} onQuery={setQuery} onEdit={edit} />}
+        {tab === 'find' && (
+          <FindPage
+            query={query}
+            onQuery={setQuery}
+            onEdit={edit}
+            onAdd={() => {
+              add(null)
+            }}
+          />
+        )}
         {tab === 'me' && (sub ? <Sub page={sub} onBack={back} /> : <MePage onOpen={setSub} />)}
       </Shell>
       {task && (

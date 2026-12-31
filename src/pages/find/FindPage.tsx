@@ -10,7 +10,7 @@ import { PageHead } from '../../components/PageHead/PageHead'
 import { PickSheet } from '../../components/PickSheet/PickSheet'
 import { RecordRow } from '../../components/RecordRow/RecordRow'
 import { dateText, dateTextOf, monthText } from '../../lib/dates'
-import { rowDay, rowTime, type Row } from '../../lib/diary'
+import { allRows, rowDay, rowTime, type Row } from '../../lib/diary'
 import { emptyQuery, search, type Query } from '../../lib/search'
 import { entryList } from '../../records/registry'
 import type { EntryId } from '../../records/types'
@@ -25,9 +25,10 @@ interface FindPageProps {
   query: Query
   onQuery: (query: Query) => void
   onEdit: (id: string, day: string) => void
+  onAdd: () => void
 }
 
-export function FindPage({ query, onQuery, onEdit }: FindPageProps) {
+export function FindPage({ query, onQuery, onEdit, onAdd }: FindPageProps) {
   const diary = useDiary()
   const hidden = useSetting(hiddenKindsSetting)
   const [picking, setPicking] = useState<'from' | 'to' | null>(null)
@@ -35,6 +36,7 @@ export function FindPage({ query, onQuery, onEdit }: FindPageProps) {
   const slow = useDeferredValue(query)
   const groups = useMemo(() => search(diary, slow, hidden), [diary, slow, hidden])
   const total = groups.reduce((sum, g) => sum + g.rows.length, 0)
+  const blank = useMemo(() => allRows(diary).length === 0, [diary])
   const kinds = entryList.filter((k) => !hidden.includes(k.kind))
   const options: Option<EntryId | 'all'>[] = [
     { id: 'all', label: '全部' },
@@ -104,7 +106,13 @@ export function FindPage({ query, onQuery, onEdit }: FindPageProps) {
           </div>
         </div>
         <div>
-          {total === 0 ? (
+          {blank ? (
+            <div className={css.none} role="status">
+              <h2>还没有记录</h2>
+              <p>记下第一条，以后就能在这里查</p>
+              <Button onPress={onAdd}>记一条</Button>
+            </div>
+          ) : total === 0 ? (
             <div className={css.none} role="status">
               <h2>没有找到相关记录</h2>
               <p>换个词，或者放宽时间再试试</p>

@@ -14,7 +14,7 @@
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--font-note);
   text-align: left;
   cursor: pointer;
 }
@@ -25,7 +25,7 @@
 }
 
 .skip {
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .track {

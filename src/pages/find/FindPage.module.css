@@ -13,13 +13,13 @@
 .label {
   margin: 16px 0 8px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .count {
   margin: 0 0 10px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .groups {
@@ -44,7 +44,7 @@
 .none p {
   margin: 0 0 8px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 @media (width >= 1000px) {

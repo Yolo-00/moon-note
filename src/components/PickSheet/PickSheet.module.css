@@ -22,7 +22,7 @@
   height: 26px;
   padding: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 400;
 }
 
@@ -69,7 +69,7 @@
 .label {
   margin: 14px 0 8px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .wheels {

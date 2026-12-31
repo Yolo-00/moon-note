@@ -40,7 +40,7 @@
   justify-content: center;
   margin-top: 12px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .legend i {
@@ -70,7 +70,7 @@
 .hint {
   margin: 8px 0 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-small);
   text-align: center;
 }
 
@@ -91,7 +91,7 @@
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--font-small);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -103,7 +103,7 @@
 .empty {
   margin: 8px 0 16px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 @media (width >= 1000px) {
@@ -112,6 +112,6 @@
       'cal hero' auto
       'cal quick' auto
       'cal day' 1fr / minmax(0, 1.55fr) minmax(300px, 1fr);
-    gap: 22px 28px;
+    gap: 16px 28px;
   }
 }

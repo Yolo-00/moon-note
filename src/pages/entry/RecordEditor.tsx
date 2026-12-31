@@ -104,6 +104,8 @@ export function RecordEditor({ task, onClose }: RecordEditorProps) {
   const [problem, setProblem] = useState<{ text: string; clash?: Clash; retry?: boolean } | null>(
     null,
   )
+  const [switching, setSwitching] = useState(false)
+  const kindButton = useRef<HTMLButtonElement>(null)
   const [asking, setAsking] = useState<'leave' | 'delete' | null>(null)
   const [busy, setBusy] = useState(false)
   /** 换类型时，先前填的留着，换回来还在 */
@@ -248,14 +250,42 @@ export function RecordEditor({ task, onClose }: RecordEditorProps) {
       >
         {!editing && theme.parts.AddMenu === undefined ? (
           <TypeGrid kinds={kinds} value={form.type} onPick={switchTo} />
-        ) : (
+        ) : editing ? (
           <div className={css.kind}>
             <Disc name={kind.icon} warm={kind.warm} />
             <div>
               {kind.name}
-              {editing && created !== undefined && <small>{stampText(created)} 创建</small>}
+              {created !== undefined && <small>{stampText(created)} 创建</small>}
             </div>
           </div>
+        ) : (
+          <>
+            <button
+              ref={kindButton}
+              type="button"
+              aria-expanded={switching}
+              className={`${css.kind} ${css.change}`}
+              onClick={() => {
+                setSwitching(!switching)
+              }}
+            >
+              <Disc name={kind.icon} warm={kind.warm} />
+              {kind.name}
+              <span>{switching ? '收起' : '换类型'}</span>
+            </button>
+            {switching && (
+              <TypeGrid
+                kinds={kinds}
+                value={form.type}
+                onPick={(type) => {
+                  switchTo(type)
+                  setSwitching(false)
+                  // 选完这排类型就收起，焦点放回来，键盘才能接着用
+                  kindButton.current?.focus()
+                }}
+              />
+            )}
+          </>
         )}
         <Fields form={form} onChange={change} diary={diary} notice={clash ? notice : null} />
       </Sheet>

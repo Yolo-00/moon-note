@@ -43,13 +43,18 @@
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--font-tiny);
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .item[aria-current] {
   color: var(--accent);
+  font-weight: 500;
+}
+
+.item:active {
+  opacity: 0.7;
 }
 
 .plus {
@@ -97,11 +102,17 @@
     width: 76px;
     min-height: 60px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: var(--font-small);
   }
 
+  .item:not(.add, [aria-current]):hover {
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+
+  /* 实心底只留给“现在在哪一页” */
   .item[aria-current] {
-    background: var(--surface);
+    background: var(--period);
+    color: var(--on-period);
   }
 
   .add {
@@ -138,16 +149,24 @@
     font-size: 15px;
   }
 
+  /* 添加是动作，不是页面：描边、居中，不用实心底，免得看成选中 */
   .add {
-    background: var(--button);
-    color: var(--on-button);
+    justify-content: center;
+    margin-bottom: 18px;
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+    color: var(--accent);
     font-weight: 500;
+  }
+
+  .add:hover {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
   }
 
   .plus {
     width: auto;
     height: auto;
     background: none;
+    color: inherit;
   }
 
   .addText {

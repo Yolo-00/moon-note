@@ -35,7 +35,7 @@
 .detail,
 .time {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .time {

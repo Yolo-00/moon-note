@@ -1,3 +1,18 @@
+/* 说明性小字的三档大小；电脑离得远，各大一号 */
+:root {
+  --font-tiny: 11px;
+  --font-small: 12px;
+  --font-note: 13px;
+}
+
+@media (width >= 1200px) {
+  :root {
+    --font-tiny: 13px;
+    --font-small: 13px;
+    --font-note: 14px;
+  }
+}
+
 html {
   min-height: 100%;
   background: var(--background-top);

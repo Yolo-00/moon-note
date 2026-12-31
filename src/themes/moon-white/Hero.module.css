@@ -41,6 +41,7 @@
 
 .shade {
   fill: color-mix(in srgb, var(--text) 9%, transparent);
+  stroke: color-mix(in srgb, var(--text) 14%, transparent);
 }
 
 .lit {
@@ -119,5 +120,12 @@
 @media (width >= 768px) {
   .hero {
     max-width: 420px;
+  }
+}
+
+/* 左右两列时图形在当天记录上面，小一点，记录不用往下滚 */
+@media (width >= 1000px) {
+  .hero {
+    max-width: 330px;
   }
 }

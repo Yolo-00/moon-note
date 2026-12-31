@@ -3,10 +3,11 @@ import type { AddMenuProps } from '../../components/AddMenu/types'
 import { Icon } from '../../components/Icon/Icon'
 import css from './AddMenu.module.css'
 
-/** 整页淡入的两列清单 */
+/** 两列清单：手机上整页淡入，宽屏是居中的弹窗 */
 export default function ListMenu({ kinds, onPick, onClose }: AddMenuProps) {
   return (
     <MenuOverlay onClose={onClose}>
+      <div className={css.scrim} onClick={onClose} />
       <div className={css.page}>
         <div className={css.inner}>
           <div className={css.head}>

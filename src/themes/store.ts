@@ -32,6 +32,11 @@ export const cssVars = (theme: Theme, p: Palette): Record<string, string> => ({
   '--text-muted': p.textMuted,
   '--surface': p.surface,
   '--popup': p.popup,
+  // 深色下弹窗和背景都暗，加一圈细线才看得出边界
+  '--popup-line':
+    p === theme.colors.dark
+      ? `inset 0 0 0 1px color-mix(in srgb, ${p.text} 24%, transparent)`
+      : 'none',
   '--accent': p.accent,
   '--button': `linear-gradient(140deg, ${p.button.join(', ')})`,
   '--on-button': p.onButton,
@@ -87,9 +92,15 @@ function apply() {
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', palette.background[0])
 }
 
+/** 先把这套主题的部件都取好，点的时候才不用等 */
+export function preloadParts(theme: Theme) {
+  for (const item of Object.values(theme.parts)) item.preload()
+}
+
 function update(next: Choice) {
   choice = next
   apply()
+  preloadParts(themeOf(choice.id))
   listeners.forEach((listener) => {
     listener()
   })
@@ -107,6 +118,7 @@ export function setTheme(patch: Partial<Choice>) {
 /** 渲染前调用一次，避免先闪一下默认颜色 */
 export function startTheme() {
   apply()
+  preloadParts(themeOf(choice.id))
   systemDark.addEventListener('change', () => {
     update(choice)
   })

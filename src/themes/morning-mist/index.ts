@@ -28,7 +28,7 @@ export default defineTheme({
       text: '#efe3ea',
       textMuted: '#b19fab',
       surface: 'rgba(255,255,255,.055)',
-      popup: '#2f2831',
+      popup: '#342c37',
       accent: '#e8a9c1',
       button: ['#d796ac', '#a88fc9'],
       onButton: '#2a1522',

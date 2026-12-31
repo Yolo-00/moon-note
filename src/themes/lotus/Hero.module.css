@@ -1,7 +1,7 @@
 .hero {
   --hero-number: 34px;
   --hero-word: 22px;
-  --hero-small: 12px;
+  --hero-small: var(--font-small);
 
   position: relative;
   width: 250px;
@@ -104,5 +104,13 @@ button.center {
   .hero {
     width: 300px;
     height: 300px;
+  }
+}
+
+/* 左右两列时图形在当天记录上面，小一点，记录不用往下滚 */
+@media (width >= 1000px) {
+  .hero {
+    width: 240px;
+    height: 240px;
   }
 }

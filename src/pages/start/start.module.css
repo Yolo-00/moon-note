@@ -58,7 +58,7 @@
 .hint {
   margin: 0 4px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .icon {
@@ -97,7 +97,7 @@
 .steps small {
   display: block;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .row {

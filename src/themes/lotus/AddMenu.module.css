@@ -21,6 +21,7 @@
   height: 452px;
   border-radius: 50%;
   background: var(--popup);
+  box-shadow: var(--popup-line);
 }
 
 .item {
@@ -39,7 +40,7 @@
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--font-small);
   cursor: pointer;
   transform: translate(var(--x), var(--y));
 }
@@ -67,11 +68,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .scrim,
   .ground {
-    animation: fade 0.2s ease-out;
+    animation: fade 0.14s ease-out;
   }
 
   .item {
-    animation: pop 0.16s ease-out var(--delay) backwards;
+    animation: pop 0.14s ease-out var(--delay) backwards;
   }
 
   .close svg {

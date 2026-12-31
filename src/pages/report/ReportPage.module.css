@@ -18,7 +18,7 @@
   border-radius: 6px;
   background: var(--paper);
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .paper h2 {
@@ -78,7 +78,7 @@
 
   .paper {
     padding: 40px 44px;
-    font-size: 13px;
+    font-size: var(--font-note);
   }
 }
 

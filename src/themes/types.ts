@@ -1,9 +1,9 @@
-import type { ComponentType } from 'react'
 import type { AddMenuProps } from '../components/AddMenu/types'
 import type { CalendarProps, DayMarkProps } from '../components/Calendar/types'
 import type { BarsProps } from '../components/Charts/types'
 import type { HeroProps } from '../components/Hero/types'
 import type { LevelPickerProps } from '../components/Pickers/types'
+import type { PartOf } from './part'
 
 export type Mode = 'light' | 'dark' | 'system'
 
@@ -44,21 +44,21 @@ export interface Shape {
 /** 主题可以换掉的部件；收到的数据固定，见 docs/10-themes.md */
 export interface Parts {
   /** 首页和解锁页的图形 */
-  Hero: ComponentType<HeroProps>
+  Hero: PartOf<HeroProps>
   /** 月历怎么排、怎么翻月 */
-  Calendar: ComponentType<CalendarProps>
+  Calendar: PartOf<CalendarProps>
   /** 日历里一天的底色和形状 */
-  DayMark: ComponentType<DayMarkProps>
+  DayMark: PartOf<DayMarkProps>
   /** 选心情 */
-  MoodPicker: ComponentType<LevelPickerProps>
+  MoodPicker: PartOf<LevelPickerProps>
   /** 选经量 */
-  LevelPicker: ComponentType<LevelPickerProps>
+  LevelPicker: PartOf<LevelPickerProps>
   /** 选要添加哪种记录；不配就在表单上方显示一排图标 */
-  AddMenu: ComponentType<AddMenuProps>
+  AddMenu: PartOf<AddMenuProps>
   /** 周期长短图 */
-  Bars: ComponentType<BarsProps>
+  Bars: PartOf<BarsProps>
   /** 保存后的动画，放在浮条后面 */
-  SavedEffect: ComponentType
+  SavedEffect: PartOf<object>
 }
 
 export interface ThemeInput {

@@ -39,7 +39,7 @@
   min-height: 44px;
   padding: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
 }
 
 .list {
@@ -63,8 +63,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .page {
-    animation: fade 0.25s ease-out;
+  .page,
+  .scrim {
+    animation: fade 0.16s ease-out;
   }
 }
 
@@ -75,12 +76,26 @@
 }
 
 @media (width >= 768px) {
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+  }
+
   .page {
-    display: grid;
-    align-items: center;
+    inset: 50% auto auto 50%;
+    width: 520px;
+    max-height: calc(100dvh - 48px);
+    border-radius: var(--radius-popup);
+    box-shadow: var(--popup-line);
+    transform: translate(-50%, -50%);
   }
 
   .inner {
-    width: 100%;
+    padding: 26px 34px 34px;
+  }
+
+  .list button {
+    min-height: 64px;
   }
 }

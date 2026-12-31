@@ -333,6 +333,19 @@ function WeightCard({ diary, range }: PartProps) {
 function SexCard({ diary, range }: PartProps) {
   if (listOf(diary.items, 'sex').length === 0) return null
   const months = sexByMonth(diary, range)
+  const used = months.filter((m) => m.count > 0)
+  if (used.length < 2) {
+    const [only] = used
+    return (
+      <Card title="亲密次数">
+        <p className={css.missing}>
+          {only
+            ? `${only.month.month}月记了 ${only.count} 次，有两个月的记录就能看到变化`
+            : '这段时间没有记亲密'}
+        </p>
+      </Card>
+    )
+  }
   return (
     <Card title="亲密次数" hint={`每月次数，${diary.today.month}月到今天为止`}>
       <MonthBars

@@ -46,7 +46,7 @@
   padding: 0 8px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--font-note);
   font-weight: 400;
 }
 

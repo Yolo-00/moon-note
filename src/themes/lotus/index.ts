@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { part } from '../part'
 import { defineTheme } from '../types'
 
 export default defineTheme({
@@ -29,7 +29,7 @@ export default defineTheme({
       text: '#f1e5e5',
       textMuted: '#b5a1a2',
       surface: 'rgba(255,255,255,.055)',
-      popup: '#30282a',
+      popup: '#352c2f',
       accent: '#e2aab0',
       button: ['#c99599', '#b98389'],
       onButton: '#2c1015',
@@ -44,12 +44,12 @@ export default defineTheme({
     },
   },
   parts: {
-    Hero: lazy(() => import('./Hero')),
-    DayMark: lazy(() => import('./DayMark')),
-    MoodPicker: lazy(async () => ({ default: (await import('./Pickers')).BloomPicker })),
-    LevelPicker: lazy(async () => ({ default: (await import('./Pickers')).DropPicker })),
-    AddMenu: lazy(() => import('./AddMenu')),
-    Bars: lazy(() => import('./Bars')),
-    SavedEffect: lazy(() => import('./SavedEffect')),
+    Hero: part(async () => (await import('./Hero')).default),
+    DayMark: part(async () => (await import('./DayMark')).default),
+    MoodPicker: part(async () => (await import('./Pickers')).BloomPicker),
+    LevelPicker: part(async () => (await import('./Pickers')).DropPicker),
+    AddMenu: part(async () => (await import('./AddMenu')).default),
+    Bars: part(async () => (await import('./Bars')).default),
+    SavedEffect: part(async () => (await import('./SavedEffect')).default),
   },
 })
