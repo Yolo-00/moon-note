@@ -43,5 +43,14 @@ export default defineTheme({
       onArt: '#1d2340',
     },
   },
-  parts: { Hero: lazy(() => import('./Hero')) },
+  parts: {
+    Hero: lazy(() => import('./Hero')),
+    Calendar: lazy(() => import('./Calendar')),
+    DayMark: lazy(() => import('./DayMark')),
+    MoodPicker: lazy(async () => ({ default: (await import('./Pickers')).SliderPicker })),
+    LevelPicker: lazy(async () => ({ default: (await import('./Pickers')).DotPicker })),
+    AddMenu: lazy(() => import('./AddMenu')),
+    Bars: lazy(() => import('./Bars')),
+    SavedEffect: lazy(() => import('./SavedEffect')),
+  },
 })

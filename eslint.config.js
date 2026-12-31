@@ -44,7 +44,8 @@ export default defineConfig(
   {
     // 数据和计算不依赖界面，才能单独测试
     files: ['src/lib/**', 'src/records/**', 'src/settings/**'],
-    ignores: ['**/*.test.ts'],
+    // 表单是界面，和对应的类型放在一个文件夹里方便找
+    ignores: ['**/*.test.ts', 'src/records/**/Form.tsx', 'src/records/form{s,-props}.ts'],
     rules: {
       'no-restricted-imports': ['error', { patterns: ['react', 'react-dom', '**/components/**'] }],
     },

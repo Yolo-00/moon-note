@@ -1,0 +1,66 @@
+.card {
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.list {
+  padding: 6px 18px;
+}
+
+.tinted {
+  background: var(--fertile);
+  color: var(--on-fertile);
+}
+
+.card h2 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+button.row {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 列表里每行之间一条细线 */
+.list > * + * {
+  border-top: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.value {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+}

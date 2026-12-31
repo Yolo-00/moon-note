@@ -1,0 +1,114 @@
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+/* 原点是加号的圆心 */
+.fan {
+  position: absolute;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.ground {
+  position: absolute;
+  bottom: -224px;
+  left: -226px;
+  width: 452px;
+  height: 452px;
+  border-radius: 50%;
+  background: var(--popup);
+}
+
+.item {
+  --disc: 44px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  width: 64px;
+  margin: -30px 0 0 -32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transform: translate(var(--x), var(--y));
+}
+
+.close {
+  position: absolute;
+  top: -26px;
+  left: -26px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--button);
+  color: var(--on-button);
+  cursor: pointer;
+}
+
+.close svg {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrim,
+  .ground {
+    animation: fade 0.2s ease-out;
+  }
+
+  .item {
+    animation: pop 0.16s ease-out var(--delay) backwards;
+  }
+
+  .close svg {
+    animation: turn 0.2s ease-out;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(0);
+  }
+}
+
+@media (width >= 768px) {
+  .fan {
+    top: 50%;
+    bottom: auto;
+  }
+
+  .ground {
+    bottom: -226px;
+  }
+
+  .item {
+    transform: translate(var(--cx), var(--cy));
+  }
+}

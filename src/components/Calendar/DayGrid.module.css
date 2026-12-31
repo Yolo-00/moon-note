@@ -1,0 +1,111 @@
+.grid {
+  --cell: 40px;
+  --mark: 32px;
+
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 3px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.row {
+  display: contents;
+}
+
+.weekday {
+  height: 26px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 每格上下留的缝也能点到 */
+.cell::after {
+  position: absolute;
+  inset: -2px 0;
+  content: '';
+}
+
+.cell[data-today] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.cell[data-kind='period'],
+.cell[data-kind='predicted'] {
+  color: var(--on-period);
+}
+
+.cell[data-kind='fertile'] {
+  color: var(--on-fertile);
+}
+
+.cell[data-kind='ovulation'] {
+  color: var(--on-ovulation);
+}
+
+.cell:focus-visible {
+  border-radius: 12px;
+  outline-offset: -2px;
+}
+
+.number {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  bottom: calc((var(--cell) - var(--mark)) / 2 - 5px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.plus {
+  position: absolute;
+  top: calc((var(--cell) - var(--mark)) / 2 - 4px);
+  left: calc(50% + 8px);
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--popup);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+@media (width >= 768px) {
+  .grid {
+    --cell: 52px;
+    --mark: 40px;
+
+    row-gap: 4px;
+    font-size: 16px;
+  }
+}
+
+@media (width >= 1000px) {
+  .grid {
+    --cell: 74px;
+    --mark: 44px;
+  }
+}

@@ -84,7 +84,7 @@ describe('主题配置', () => {
 
   it('只写颜色也是一套完整主题', () => {
     expect(defaultTheme.parts).toEqual({})
-    expect(defaultTheme.shape).toEqual({ card: 26, control: 18 })
+    expect(defaultTheme.shape).toEqual({ card: 26, control: 18, popup: 30 })
     expect(cssVars(defaultTheme, defaultTheme.colors.light)['--radius-card']).toBe('26px')
   })
 })

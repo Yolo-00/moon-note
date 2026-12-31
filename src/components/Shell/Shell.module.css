@@ -1,0 +1,167 @@
+.app {
+  min-height: 100dvh;
+}
+
+.main {
+  box-sizing: border-box;
+  padding: calc(18px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right))
+    calc(112px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: var(--popup);
+}
+
+.brand {
+  display: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.item[aria-current] {
+  color: var(--accent);
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.addText {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .main {
+    margin-left: 92px;
+    padding: 28px 32px;
+  }
+
+  .nav {
+    top: 0;
+    right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 92px;
+    box-sizing: border-box;
+    padding: 26px 8px;
+    background: var(--surface);
+  }
+
+  .brand {
+    display: block;
+    order: -2;
+    padding-bottom: 12px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .item {
+    width: 76px;
+    min-height: 60px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  .item[aria-current] {
+    background: var(--surface);
+  }
+
+  .add {
+    order: -1;
+    margin-bottom: 12px;
+  }
+}
+
+@media (width >= 1200px) {
+  .main {
+    margin-left: 208px;
+    padding: 32px 40px;
+  }
+
+  .nav {
+    align-items: stretch;
+    width: 208px;
+    padding: 32px 18px;
+  }
+
+  .brand {
+    padding: 0 16px 18px;
+    font-size: 22px;
+  }
+
+  .item {
+    flex-direction: row;
+    gap: 12px;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    font-size: 15px;
+  }
+
+  .add {
+    background: var(--button);
+    color: var(--on-button);
+    font-weight: 500;
+  }
+
+  .plus {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+
+  .addText {
+    display: inline;
+  }
+}
+
+@media print {
+  .nav {
+    display: none;
+  }
+
+  .main {
+    margin: 0;
+    padding: 0;
+  }
+}

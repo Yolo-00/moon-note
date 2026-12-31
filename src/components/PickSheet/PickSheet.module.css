@@ -1,0 +1,125 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  table-layout: fixed;
+}
+
+.grid th {
+  height: 26px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.grid td {
+  padding: 0;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 1px auto;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.day[data-outside-month] {
+  visibility: hidden;
+}
+
+.day[data-disabled] {
+  color: var(--text-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.day[data-today] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.day[data-selected] {
+  background: var(--period);
+  color: var(--on-period);
+  font-weight: 500;
+}
+
+.day[data-focus-visible] {
+  outline: 2px solid var(--accent);
+}
+
+.label {
+  margin: 14px 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.wheels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wheel {
+  overflow-y: auto;
+  height: 120px;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.tick:first-child {
+  margin-top: 40px;
+}
+
+.tick:last-child {
+  margin-bottom: 40px;
+}
+
+.tick[data-on] {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.extras {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}

@@ -47,6 +47,15 @@ export const cssVars = (theme: Theme, p: Palette): Record<string, string> => ({
   '--on-art': p.onArt,
   '--radius-card': `${theme.shape.card}px`,
   '--radius-control': `${theme.shape.control}px`,
+  '--radius-popup': `${theme.shape.popup}px`,
+  '--bar': `color-mix(in srgb, ${p.accent} 62%, ${p.background[1]})`,
+  // 下面几项各主题都一样：弹窗后面的暗层、浮条阴影、打印用的纸
+  '--scrim': 'rgb(45 28 38 / 32%)',
+  '--shadow': 'rgb(90 60 75 / 45%)',
+  '--paper': '#ffffff',
+  '--ink': '#333333',
+  '--ink-muted': '#666666',
+  '--ink-line': '#e6e6e6',
 })
 
 const read = (): string | null => {
@@ -64,9 +73,11 @@ let choice = parseChoice(read())
 
 const themeOf = (id: string): Theme => themes.find((t) => t.id === id) ?? defaultTheme
 
+const isDark = () => choice.mode === 'dark' || (choice.mode === 'system' && systemDark.matches)
+
 function apply() {
   const theme = themeOf(choice.id)
-  const dark = choice.mode === 'dark' || (choice.mode === 'system' && systemDark.matches)
+  const dark = isDark()
   const palette = theme.colors[dark ? 'dark' : 'light']
   const root = document.documentElement
   for (const [name, value] of Object.entries(cssVars(theme, palette))) {
@@ -96,7 +107,9 @@ export function setTheme(patch: Partial<Choice>) {
 /** 渲染前调用一次，避免先闪一下默认颜色 */
 export function startTheme() {
   apply()
-  systemDark.addEventListener('change', apply)
+  systemDark.addEventListener('change', () => {
+    update(choice)
+  })
   // 另一个标签页换了主题，这里跟着换；key 为 null 表示存储被清空
   addEventListener('storage', (event) => {
     if (event.key === KEY || event.key === null) update(parseChoice(read()))
@@ -113,4 +126,20 @@ const subscribe = (listener: () => void) => {
 export function useTheme() {
   const current = useSyncExternalStore(subscribe, () => choice)
   return { ...current, theme: themeOf(current.id) }
+}
+
+/** 清空全部数据时，连主题的选择也回到默认 */
+export function resetTheme() {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    // 本来就没存上
+  }
+  update(parseChoice(null))
+}
+
+/** 某一套主题在当前深浅色下的颜色，给主题预览用 */
+export function usePalette(theme: Theme): Palette {
+  const dark = useSyncExternalStore(subscribe, isDark)
+  return theme.colors[dark ? 'dark' : 'light']
 }

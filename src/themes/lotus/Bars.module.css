@@ -1,0 +1,62 @@
+.scroll {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.list {
+  display: grid;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.list:has(> :nth-child(9)) {
+  max-width: none;
+}
+
+.flower {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.flower svg {
+  width: 100%;
+  max-width: 60px;
+}
+
+.flower[data-skip] svg {
+  opacity: 0.4;
+}
+
+.flower text {
+  fill: var(--text);
+  font-size: 11px;
+}
+
+.flower small {
+  font-size: 10px;
+}
+
+.stem {
+  stroke: var(--fertile);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.petal {
+  fill: var(--accent);
+  opacity: 0.6;
+}
+
+.heart {
+  fill: var(--popup);
+}

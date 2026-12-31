@@ -1,0 +1,159 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--scrim);
+}
+
+.center {
+  align-items: center;
+  padding: 24px;
+}
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(var(--visual-viewport-height, 100dvh) - 20px);
+  border-radius: var(--radius-popup) var(--radius-popup) 0 0;
+  background: var(--popup);
+  color: var(--text);
+}
+
+.center .panel {
+  max-width: 400px;
+  max-height: calc(var(--visual-viewport-height, 100dvh) - 48px);
+  border-radius: 28px;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  outline: 0;
+
+  --choice-ground: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.head {
+  flex: none;
+  padding: 12px 20px 0;
+}
+
+.grab {
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.body {
+  overflow-y: auto;
+  padding: 6px 20px 4px;
+  overscroll-behavior: contain;
+}
+
+.foot {
+  flex: none;
+  padding: 18px 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+.confirm {
+  padding: 26px 24px 22px;
+}
+
+.confirm h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[data-entering] {
+    animation: fade 0.25s ease-out;
+  }
+
+  .overlay[data-entering] .panel {
+    animation: rise 0.25s ease-out;
+  }
+
+  .center[data-entering] .panel {
+    animation: fade 0.2s ease-out;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40%);
+  }
+}
+
+@media (width >= 768px) {
+  .overlay {
+    align-items: center;
+  }
+
+  .panel {
+    width: 520px;
+    max-height: calc(100dvh - 48px);
+    border-radius: var(--radius-popup);
+  }
+
+  .head {
+    padding: 26px 28px 0;
+  }
+
+  .grab {
+    display: none;
+  }
+
+  .body {
+    padding: 6px 28px 4px;
+  }
+
+  .foot {
+    padding: 18px 28px 26px;
+  }
+
+  .overlay[data-entering] .panel {
+    animation-name: fade;
+  }
+}

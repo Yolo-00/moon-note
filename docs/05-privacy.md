@@ -80,12 +80,12 @@
 **内容安全策略**，写在网页的 `<meta>` 里：
 
 ```
-default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:;
+default-src 'none'; script-src 'self'; style-src 'self' 加两段固定样式的指纹; img-src 'self' data: blob:;
 font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';
 object-src 'none'; base-uri 'none'; form-action 'none'
 ```
 
-- 只加载自己的文件，不能连外部地址。组件库如果需要插入样式，只放宽 `style-src`，`script-src` 不放宽。
+- 只加载自己的文件，不能连外部地址。组件库会往页面里插两段固定的样式，用内容指纹（sha256）只放行这两段，不开 `unsafe-inline`；`script-src` 不放宽。组件库升级后样式变了，页面测试会报错，要重新核对内容再换指纹。
 - 不引用外部字体、图片、脚本。外部链接用 `rel="noopener noreferrer"`。
 - 页面被别的网站嵌进去时不显示内容。`<meta>` 不支持这项限制，用代码判断。
 

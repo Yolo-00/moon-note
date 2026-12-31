@@ -1,0 +1,20 @@
+.icon {
+  display: block;
+  flex: none;
+}
+
+.disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--disc, 38px);
+  height: var(--disc, 38px);
+  border-radius: 50%;
+  background: var(--fertile);
+  color: var(--on-fertile);
+}
+
+.warm {
+  background: var(--period);
+  color: var(--on-period);
+}

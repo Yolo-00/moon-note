@@ -1,0 +1,68 @@
+.label {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.option {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 看起来小一点，可点范围仍有 44 */
+.option::after {
+  position: absolute;
+  inset: -4px 0;
+  content: '';
+}
+
+.option[data-focus-visible] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segments {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: var(--choice-ground, var(--surface));
+}
+
+.segments .option {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px;
+  border-radius: calc(var(--radius-control) - 4px);
+  white-space: nowrap;
+}
+
+.segments .option[data-selected] {
+  background: var(--period);
+  color: var(--on-period);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips .option {
+  min-width: 44px;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 19px;
+  background: var(--choice-ground, var(--surface));
+}
+
+.chips .option[data-selected] {
+  background: var(--fertile);
+  color: var(--on-fertile);
+}

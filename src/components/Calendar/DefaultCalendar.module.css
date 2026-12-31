@@ -1,0 +1,29 @@
+.box {
+  overflow: hidden;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  touch-action: pan-y;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-from='1'] {
+    animation: fromRight 0.25s ease-out;
+  }
+
+  .page[data-from='-1'] {
+    animation: fromLeft 0.25s ease-out;
+  }
+}
+
+@keyframes fromRight {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+}

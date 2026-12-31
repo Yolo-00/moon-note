@@ -4,7 +4,7 @@ import { HeroText } from '../../components/Hero/HeroText'
 import type { HeroProps } from '../../components/Hero/types'
 import css from './Hero.module.css'
 
-const SIZE = 260
+const SIZE = 250
 const MID = SIZE / 2
 const INNER = 62
 /** 28 片时花瓣最宽 13，天数多就收窄，免得挤在一起 */
@@ -18,7 +18,7 @@ function petalPath(length: number, count: number) {
 }
 
 /** 一圈花瓣，一片是一天 */
-export default function PetalHero({ view }: HeroProps) {
+export default function PetalHero({ view, plain = false }: HeroProps) {
   const [picked, setPicked] = useState<number | null>(null)
   const { cycle, cycleLength: count, status } = view
   const hasDays = cycle.length > 0
@@ -44,7 +44,7 @@ export default function PetalHero({ view }: HeroProps) {
     )
   })
 
-  const text = <HeroText lines={pickedDay?.lines ?? view.lines} />
+  const text = <HeroText lines={pickedDay?.lines ?? view.lines} plain={plain} />
   return (
     <div className={css.hero}>
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className={css.art} aria-hidden="true">

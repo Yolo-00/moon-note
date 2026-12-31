@@ -1,0 +1,57 @@
+.box {
+  position: relative;
+  margin-top: 12px;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart text {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.chart .value {
+  fill: var(--text);
+}
+
+.line {
+  stroke: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.base {
+  stroke: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.shade {
+  fill: var(--period);
+  opacity: 0.55;
+}
+
+.path {
+  fill: none;
+  stroke: var(--bar);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.cursor {
+  stroke: var(--bar);
+  stroke-dasharray: 2 3;
+}
+
+.mark {
+  fill: var(--bar);
+}
+
+.touch {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}

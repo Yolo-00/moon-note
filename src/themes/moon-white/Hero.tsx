@@ -22,7 +22,24 @@ function moonPath(lit: number, waxing: boolean) {
 }
 
 /** 月亮随周期由缺到圆，下面的弧线可以拖 */
-export default function MoonHero({ view }: HeroProps) {
+export default function MoonHero({ view, plain = false }: HeroProps) {
+  return plain ? <FullMoon view={view} /> : <MoonAndArc view={view} />
+}
+
+/** 解锁页等地方：圆月在上，字在下 */
+function FullMoon({ view }: HeroProps) {
+  return (
+    <div className={css.plainHero}>
+      <svg viewBox="0 0 132 132" className={css.fullMoon} aria-hidden="true">
+        <circle cx="66" cy="66" r="60" className={css.glow} />
+        <circle cx="66" cy="66" r="60" className={css.lit} />
+      </svg>
+      <HeroText lines={view.lines} plain />
+    </div>
+  )
+}
+
+function MoonAndArc({ view }: HeroProps) {
   const { nearby, status, today } = view
   const todayIndex = nearby.findIndex((day) => day.offset === 0)
   const [picked, setPicked] = useState<number | null>(null)

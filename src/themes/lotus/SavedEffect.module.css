@@ -1,0 +1,43 @@
+.art {
+  position: absolute;
+  width: 350px;
+  height: 150px;
+  margin: -75px 0 0 -175px;
+  overflow: visible;
+  fill: var(--accent);
+}
+
+.petal {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal {
+    animation: fall 0.8s ease-out;
+  }
+
+  .petal:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .petal:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate(26px, -44px) rotate(24deg);
+  }
+
+  40%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

@@ -1,0 +1,11 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  outline: 0;
+}

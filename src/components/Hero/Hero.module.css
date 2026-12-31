@@ -1,13 +1,6 @@
-/* 高度固定，换图形时下面的内容不跳动 */
 .stage {
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 280px;
-}
-
-@media (width >= 768px) {
-  .stage {
-    min-height: 320px;
-  }
+  min-height: 226px;
 }

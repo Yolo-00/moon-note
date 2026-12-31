@@ -1,0 +1,117 @@
+.tools {
+  display: flex;
+  align-items: center;
+  margin-right: -11px;
+  color: var(--text-muted);
+}
+
+.month {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-areas: 'hero' 'cal' 'quick' 'day';
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.hero {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  grid-area: hero;
+}
+
+.calendar {
+  grid-area: cal;
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: center;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.period {
+  background: var(--period);
+}
+
+.predicted {
+  background: color-mix(in srgb, var(--period) 45%, transparent);
+}
+
+.fertile {
+  background: var(--fertile);
+}
+
+.ovulation {
+  background: var(--ovulation);
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.quick {
+  display: grid;
+  grid-area: quick;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.quick button {
+  --disc: 50px;
+
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.day {
+  grid-area: day;
+}
+
+.empty {
+  margin: 8px 0 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (width >= 1000px) {
+  .layout {
+    grid-template:
+      'cal hero' auto
+      'cal quick' auto
+      'cal day' 1fr / minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 22px 28px;
+  }
+}

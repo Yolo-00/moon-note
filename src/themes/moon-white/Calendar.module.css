@@ -1,0 +1,54 @@
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.scroll {
+  position: relative;
+  overflow-y: auto;
+  height: 330px;
+  overscroll-behavior: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, var(--text) 14px calc(100% - 28px), transparent);
+}
+
+/* 先按行数留好高度，没画出来的月份也占着位置，滚动条不会跳 */
+.month {
+  --row: 43px;
+
+  box-sizing: border-box;
+  min-height: calc(var(--weeks) * var(--row) + 45px);
+  padding-bottom: 16px;
+}
+
+.month h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.month[data-other] {
+  opacity: 0.6;
+}
+
+@media (width >= 768px) {
+  .month {
+    --row: 56px;
+  }
+
+  .scroll {
+    height: 420px;
+  }
+}
+
+@media (width >= 1000px) {
+  .month {
+    --row: 78px;
+  }
+
+  .scroll {
+    height: 560px;
+  }
+}

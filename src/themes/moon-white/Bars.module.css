@@ -1,0 +1,58 @@
+.list {
+  margin-top: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 76px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.label,
+.skip {
+  color: var(--text-muted);
+}
+
+.skip {
+  font-size: 12px;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 12px;
+}
+
+.line {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.35;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bar);
+}
+
+.row[data-skip] .track {
+  opacity: 0.35;
+}

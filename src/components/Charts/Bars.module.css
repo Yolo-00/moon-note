@@ -1,0 +1,68 @@
+.list {
+  margin-top: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 76px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.label,
+.skip {
+  color: var(--text-muted);
+}
+
+.skip {
+  display: block;
+  font-size: 12px;
+}
+
+.bar {
+  display: block;
+  height: 14px;
+  border-radius: 0 8px 8px 0;
+  background: var(--bar);
+}
+
+.ranks {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 0 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+.rank {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 32px;
+}
+
+.rank .name {
+  min-width: 66px;
+}
+
+.rank .bar {
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+}
+
+.row[data-skip] .bar {
+  opacity: 0.35;
+}

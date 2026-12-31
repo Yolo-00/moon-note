@@ -9,6 +9,7 @@ const at = (today: string, extra: Partial<CycleInput> = {}) =>
     start: parseDate('2026-12-04'),
     cycleLength: 28,
     periodLength: 5,
+    end: parseDate('2026-12-08'),
     ...extra,
   })
 
@@ -50,7 +51,7 @@ describe('首页图形的数据', () => {
   })
 
   it.each([
-    ['2026-12-06', '经期', '第 3 天', '预计 12月8日 结束'],
+    ['2026-12-06', '经期', '第 3 天', '12月8日 结束'],
     ['2026-12-13', '预计 5 天后排卵', '易孕期', '今天是周期第 10 天'],
     ['2026-12-17', '预计明天排卵', '易孕期', '今天是周期第 14 天'],
     ['2026-12-18', '预计今天排卵', '易孕期', '今天是周期第 15 天'],
@@ -58,6 +59,23 @@ describe('首页图形的数据', () => {
     ['2027-01-01', '下次经期', '预计今天', '今天是周期第 29 天'],
   ])('%s', (today, above, value, below) => {
     expect(at(today).lines).toEqual({ above, value, below })
+  })
+
+  it('还没结束的经期：预计的部分用预测色，超过了就提醒没记结束', () => {
+    const view = at('2026-12-06', { end: null })
+    expect(view.lines).toMatchObject({ value: '第 3 天', below: '预计 12月8日 结束' })
+    expect(view.cycle.slice(0, 6).map((d) => d.kind)).toEqual([
+      'period',
+      'period',
+      'period',
+      'predicted',
+      'predicted',
+      null,
+    ])
+    expect(at('2026-12-11', { end: null }).lines).toMatchObject({
+      value: '第 8 天',
+      below: '还没有记结束',
+    })
   })
 
   it('推迟：过了预计日才算，之后不再给预测', () => {
@@ -69,7 +87,9 @@ describe('首页图形的数据', () => {
   })
 
   it('暂停预测：只标经期', () => {
-    const view = at('2026-12-10', { pausedNote: '哺乳期' })
+    const view = at('2026-12-10', {
+      paused: { above: '哺乳期', value: '预测已暂停', below: '记录照常保存' },
+    })
     expect(view.lines).toEqual({ above: '哺乳期', value: '预测已暂停', below: '记录照常保存' })
     expect(view.alternate).toBeNull()
     expect(new Set(view.cycle.map((d) => d.kind))).toEqual(new Set(['period', null]))

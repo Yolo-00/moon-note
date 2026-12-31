@@ -4,7 +4,7 @@ import { HeroText } from './HeroText'
 import type { HeroProps } from './types'
 
 /** 柔光圆球：点一下换一种说法。没有配图形的主题都用它 */
-export function DefaultHero({ view }: HeroProps) {
+export function DefaultHero({ view, plain = false }: HeroProps) {
   const [flipped, setFlipped] = useState(false)
   const { lines, alternate } = view
   const orb = <span className={css.orb} aria-hidden="true" />
@@ -13,7 +13,7 @@ export function DefaultHero({ view }: HeroProps) {
     return (
       <div className={css.hero}>
         {orb}
-        <HeroText lines={lines} />
+        <HeroText lines={lines} plain={plain} />
       </div>
     )
   }

@@ -1,0 +1,28 @@
+.kind {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 6px 0 2px;
+}
+
+.kind small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+
+.notice {
+  margin: 10px 0;
+}
+
+.even {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

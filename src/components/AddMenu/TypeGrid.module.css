@@ -1,0 +1,28 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 4px;
+  margin-top: 4px;
+}
+
+.type {
+  --disc: 44px;
+
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 8px 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.type[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}

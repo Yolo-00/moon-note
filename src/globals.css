@@ -19,3 +19,30 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* 只给读屏听的文字 */
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 切到后台时遮住内容，见 state/guard.ts */
+html[data-covered] body {
+  visibility: hidden;
+}
+
+@media print {
+  html[data-covered] body {
+    visibility: visible;
+  }
+}

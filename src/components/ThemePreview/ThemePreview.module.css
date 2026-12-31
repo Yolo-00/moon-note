@@ -1,0 +1,63 @@
+.box {
+  display: block;
+  overflow: hidden;
+  height: 196px;
+  padding: 10px 8px;
+  border-radius: 20px;
+  background: var(--background);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.art {
+  position: relative;
+  display: block;
+  height: 84px;
+}
+
+.scale {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 250px;
+  height: 250px;
+  margin: -125px 0 0 -125px;
+  transform: scale(0.34);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.days i {
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.days .period {
+  background: var(--period);
+}
+
+.days .fertile {
+  background: var(--fertile);
+}
+
+.days .ovulation {
+  background: var(--ovulation);
+}
+
+.button {
+  display: block;
+  height: 22px;
+  margin-top: 14px;
+  border-radius: 11px;
+  background: var(--button);
+}

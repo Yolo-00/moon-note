@@ -1,4 +1,5 @@
 import type { CalendarDate } from '@internationalized/date'
+import { dateText } from './dates'
 
 export type DayKind = 'period' | 'predicted' | 'fertile' | 'ovulation' | null
 
@@ -38,14 +39,12 @@ export interface CycleView {
 }
 
 export const DEFAULT_CYCLE_DAYS = 28
-const LUTEAL_DAYS = 14
-const FERTILE_BEFORE = 5
-const FERTILE_AFTER = 1
+export const LUTEAL_DAYS = 14
+export const FERTILE_BEFORE = 5
+export const FERTILE_AFTER = 1
 const NEARBY = 7
 
-const dateText = (date: CalendarDate) => `${date.month}月${date.day}日`
-
-const KIND_TEXT: Record<Exclude<DayKind, null>, string> = {
+export const KIND_TEXT: Record<Exclude<DayKind, null>, string> = {
   period: '经期',
   predicted: '预计经期',
   fertile: '易孕期',
@@ -63,8 +62,10 @@ export interface CycleInput {
   start: CalendarDate
   cycleLength: number
   periodLength: number
-  /** 正在暂停预测时，写上原因和开始日 */
-  pausedNote?: string
+  /** 这次经期的结束日；还没结束时为 null */
+  end: CalendarDate | null
+  /** 不预测时显示的字，比如暂停中 */
+  paused?: Lines
 }
 
 /** 没有周期信息时的样子，文字由页面给 */
@@ -80,15 +81,20 @@ export const emptyView = (lines: Lines): CycleView => ({
 })
 
 export function buildCycleView(input: CycleInput): CycleView {
-  const { today, start, cycleLength, periodLength, pausedNote } = input
+  const { today, start, cycleLength, end } = input
   const todayDay = today.compare(start) + 1
   const ovulationDay = cycleLength - LUTEAL_DAYS + 1
-  const paused = pausedNote !== undefined
+  const paused = input.paused !== undefined
+  // 记了结束日就按实际的，没记就按平均的估
+  const periodLength = end ? end.compare(start) + 1 : input.periodLength
+  // 没结束的经期一直算到今天
+  const bleeding = end ? periodLength : Math.max(1, todayDay)
   const lateDays = paused ? 0 : Math.max(0, todayDay - cycleLength - 1)
   const status = paused ? 'paused' : lateDays > 0 ? 'late' : 'normal'
 
   const kindOf = (day: number): DayKind => {
-    if (day >= 1 && day <= periodLength) return 'period'
+    if (day >= 1 && day <= bleeding) return 'period'
+    if (day >= 1 && day <= periodLength && !paused) return 'predicted'
     // 暂停和推迟时，后面的日子没有可信的预测
     if (paused) return null
     if (day === ovulationDay) return 'ovulation'
@@ -96,7 +102,7 @@ export function buildCycleView(input: CycleInput): CycleView {
       return 'fertile'
     }
     if (status === 'late') return null
-    return day > cycleLength && day <= cycleLength + periodLength ? 'predicted' : null
+    return day > cycleLength && day <= cycleLength + input.periodLength ? 'predicted' : null
   }
 
   const dayAt = (day: number): CycleDay => {
@@ -122,8 +128,14 @@ export function buildCycleView(input: CycleInput): CycleView {
   const daysLeft = next.compare(today)
   const cycleText = `今天是周期第 ${todayDay} 天`
 
+  const periodEndText = () => {
+    const last = start.add({ days: periodLength - 1 })
+    if (end) return `${dateText(last)} 结束`
+    return todayDay > periodLength ? '还没有记结束' : `预计 ${dateText(last)} 结束`
+  }
+
   const lines = (): Lines => {
-    if (paused) return { above: pausedNote, value: '预测已暂停', below: '记录照常保存' }
+    if (input.paused) return input.paused
     if (status === 'late') {
       return { above: '比预计推迟', value: String(lateDays), unit: '天', below: cycleText }
     }
@@ -133,7 +145,7 @@ export function buildCycleView(input: CycleInput): CycleView {
       return {
         above: '经期',
         value: `第 ${todayDay} 天`,
-        below: `预计 ${dateText(start.add({ days: periodLength - 1 }))} 结束`,
+        below: periodEndText(),
       }
     }
     if (kind === 'fertile' || kind === 'ovulation') {

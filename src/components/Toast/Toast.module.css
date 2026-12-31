@@ -1,0 +1,88 @@
+.place {
+  position: fixed;
+  bottom: calc(100px + env(safe-area-inset-bottom));
+  left: 0;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.anchor {
+  position: relative;
+  display: grid;
+  pointer-events: auto;
+}
+
+.effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 4px 8px 4px 20px;
+  border-radius: 20px;
+  background: var(--popup);
+  box-shadow: 0 12px 34px -14px var(--shadow);
+  white-space: nowrap;
+}
+
+.plain {
+  padding-right: 20px;
+}
+
+.halo {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  border-radius: 50%;
+  background: var(--art-2);
+  opacity: 0;
+}
+
+.halo:nth-child(1) {
+  --w: 300px;
+  --h: 136px;
+  --o: 0.32;
+}
+
+.halo:nth-child(2) {
+  --w: 256px;
+  --h: 104px;
+  --o: 0.5;
+}
+
+.halo:nth-child(3) {
+  --w: 216px;
+  --h: 76px;
+  --o: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo {
+    animation: halo 0.8s ease-out;
+  }
+}
+
+@keyframes halo {
+  from {
+    opacity: var(--o);
+    transform: scale(0.6);
+  }
+}
+
+@media (width >= 768px) {
+  .place {
+    bottom: 40px;
+  }
+}

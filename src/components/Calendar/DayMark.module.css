@@ -1,0 +1,49 @@
+.shape {
+  position: absolute;
+  height: var(--mark);
+}
+
+.band {
+  inset-inline: -1px 0;
+}
+
+.band[data-start] {
+  left: 4px;
+  border-start-start-radius: 22px;
+  border-end-start-radius: 22px;
+}
+
+.band[data-end] {
+  right: 4px;
+  border-start-end-radius: 22px;
+  border-end-end-radius: 22px;
+}
+
+.round {
+  width: var(--mark);
+  border-radius: 50%;
+}
+
+.period {
+  background: var(--period);
+}
+
+.predicted {
+  background: color-mix(in srgb, var(--period) 45%, transparent);
+}
+
+.fertile {
+  background: var(--fertile);
+}
+
+.ovulation {
+  background: var(--ovulation);
+}
+
+.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.selected {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 30%, transparent);
+}

@@ -1,11 +1,24 @@
 .hero {
   --hero-number: 42px;
-  --hero-word: 28px;
+  --hero-word: 30px;
 
   position: relative;
   width: 100%;
   max-width: 350px;
   aspect-ratio: 350 / 232;
+}
+
+.plainHero {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+
+.fullMoon {
+  width: 120px;
+  height: 120px;
+  overflow: visible;
 }
 
 .art {
